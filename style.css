@@ -40,6 +40,7 @@ main {
 
 .post-title {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin: 0;
 }
 
 .post-container {
@@ -55,7 +56,8 @@ main {
     flex-direction: column;
     justify-content: space-between;
     gap: 10px;
-
+    max-height: 265px;
+    height: 265px;
 }
 
 
@@ -119,13 +121,15 @@ main {
     color: #FB7185;
     border-color: #FB7185;
 }
-.tags-container{
+
+.tags-container {
     display: flex;
     justify-content: space-between;
 }
+
 .tag {
     padding: 4px 10px;
-    border-radius: 20px;
+    border-radius: .3rem;
     font-size: 11px;
     font-weight: 700;
     white-space: nowrap;
@@ -133,11 +137,16 @@ main {
     color: #090B18;
     font-size: 14px;
 }
+.tag::before{
+    content: "●";
+    margin-right: 3px;
+}
 
 .description {
     display: flex;
     align-items: end;
     position: relative;
+
 }
 
 .show-more-btn {
@@ -162,4 +171,28 @@ main {
 
 .show-more-btn:active {
     transform: scale(.95);
+}
+
+.body.expanded {
+    overflow-y: scroll;
+    max-height: 50px;
+    max-width: 100%;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #11152B;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A78BFA;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #38BDF8;
 }
