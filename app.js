@@ -3,13 +3,6 @@ let posts;
 
 const main = document.querySelector("main");
 
-async function findUrl() {
-  const response = await fetch(url);
-  const data = await response.json();
-  posts = data.posts;
-  reanderPost(posts);
-}
-findUrl();
 function creatElements(post) {
   const tags = [...post.tags];
   const reactions = post.reactions;
@@ -25,7 +18,6 @@ function creatElements(post) {
   const createLikeBox = document.createElement("div");
   const createDislike = document.createElement("div");
   const createTagsContainer = document.createElement("div");
-
 
   // const postsContainer = main.appendChild(creatPostsContainer)
   const postContainer = main.appendChild(createPostContainer);
@@ -44,20 +36,22 @@ function creatElements(post) {
   showMoreBtn.className = "show-more-btn";
 
   const fullText = body.textContent;
-  const shortText = fullText.slice(0, 100);
+  const shortText = fullText.slice(0, 163);
 
   body.textContent = shortText + "...";
   showMoreBtn.textContent = "show more ▼";
 
   showMoreBtn.addEventListener("click", () => {
     if (showMoreBtn.textContent === "show more ▼") {
-       postContainer.classList.add("active");
+      postContainer.classList.add("active");
       body.textContent = fullText;
       showMoreBtn.textContent = "show less ▲";
+      body.classList.add("expanded");
     } else {
       body.textContent = shortText + "...";
-       postContainer.classList.remove("active");
+      postContainer.classList.remove("active");
       showMoreBtn.textContent = "show more ▼";
+      body.classList.remove("expanded");
     }
   });
   const statusContainet = postContainer.appendChild(createStatusContainer);
@@ -73,15 +67,14 @@ function creatElements(post) {
   const tagsContainer = statusContainet.appendChild(createTagsContainer);
   tagsContainer.className = "tags-container";
 
-for (let i = 0; i < tags.length; i++) {
+  for (let i = 0; i < tags.length; i++) {
     const tag = document.createElement("div");
 
     tag.textContent = tags[i];
     tag.className = "tag";
 
     tagsContainer.appendChild(tag);
-}
-
+  }
 }
 
 function reanderPost(posts) {
@@ -89,3 +82,10 @@ function reanderPost(posts) {
     creatElements(post);
   });
 }
+async function findUrl() {
+  const response = await fetch(url);
+  const data = await response.json();
+  posts = data.posts;
+  reanderPost(posts);
+}
+findUrl();
